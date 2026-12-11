@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1BCS305 Module 5 Question Bank — VTU 2025 Scheme</title>
+
+  <!-- Load Inter and JetBrains Mono for crisp academic typography and structured JSON inspection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            parchment: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#10213A',
+            muted: '#4B5B73',
+            navy: '#14284B',
+            navyLight: '#1E3A6A',
+            rule: '#E2DDD3'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle academic styling enhancements beyond Tailwind utility classes */
+    body {
+      background-color: #FAF8F5;
+      color: #10213A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .academic-title {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    /* Custom scrollbar for JSON code inspector */
+    .json-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .json-scroll::-webkit-scrollbar-track {
+      background: #0F1C31;
+      border-radius: 6px;
+    }
+
+    .json-scroll::-webkit-scrollbar-thumb {
+      background: #2C4369;
+      border-radius: 6px;
+    }
+
+    .json-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3D5A8A;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .paper-sheet {
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 18pt !important;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-navy selection:text-white">
+
+  <!-- Embedded Structured JSON Payload (10 Questions: 3 Level 1, 3 Level 2, 4 Level 3) -->
+  <script id="question-bank-json" type="application/json">
+[
+  {
+    "Question Number": 1,
+    "Question": "In a graph abstract data type (ADT), which representation uses an adjacency list with one linked list per vertex and requires O(n + e) space for an undirected graph with n vertices and e edges?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "Adjacency matrix representation",
+      "B": "Adjacency list representation",
+      "C": "Complete binary heap array",
+      "D": "Directoryless hash table"
+    },
+    "Correct Answer": "B",
+    "Explanation": "An adjacency list maintains n head pointers (one per vertex) and stores each undirected edge (u, v) in the lists of both u and v, resulting in O(n + 2e) = O(n + e) space.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Remember"
+  },
+  {
+    "Question Number": 2,
+    "Question": "What is a single-ended priority queue, and how does it differ in extract/delete operation from a double-ended priority queue (DEPQ)?",
+    "Question Type": "Conceptual",
+    "Correct Answer": "A single-ended priority queue supports insertion and removal of only one extreme element (either the minimum-priority element via a min-priority queue or the maximum-priority element via a max-priority queue), whereas a double-ended priority queue (DEPQ) supports removal of both the minimum-priority and maximum-priority elements.",
+    "Explanation": "A min-priority queue removes the element with the smallest key and a max-priority queue removes the element with the largest key. A DEPQ unifies both capabilities in a single structure so both min and max elements can be queried/deleted efficiently.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 3,
+    "Question": "In static hashing with a hash table of size b = 11 using the division hash function h(k) = k mod 11, which home bucket does key k = 37 map to?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "Bucket 4 (since 37 mod 11 = 4).",
+    "Explanation": "Dividing 37 by 11 gives quotient 3 (3 × 11 = 33) and remainder 4. Therefore, bucket 4 is the home bucket for key 37.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 4,
+    "Question": "Which graph traversal strategy uses a queue to explore vertices level-by-level and naturally identifies connected components in an undirected graph?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "Breadth-First Search (BFS)",
+      "B": "Depth-First Search (DFS)",
+      "C": "Leftist meld traversal",
+      "D": "Extendible directory split"
+    },
+    "Correct Answer": "A",
+    "Explanation": "Breadth-First Search (BFS) visits unvisited neighbors of a vertex before moving deeper, using a FIFO queue. Repeating BFS from unvisited vertices traverses each connected component completely.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 5,
+    "Question": "Define the shortest path length (s) of a node x in a binary tree for a leftist tree, and state the leftist tree property.",
+    "Question Type": "Conceptual",
+    "Correct Answer": "The shortest path length s(x) of a node x is the length of a shortest path from x to a node with no children (an external/null node in extended binary tree terms: 0 if x has a null child, or 1 + min(s(left(x)), s(right(x))) otherwise). A binary tree is a leftist tree if, for every node x, s(left(x)) >= s(right(x)).",
+    "Explanation": "Because s(left(x)) >= s(right(x)) at every node, the right spine is always the shortest path to an empty subtree and is guaranteed to have length at most floor(log2(n + 1)), enabling O(log n) melding.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 6,
+    "Question": "Suppose a connected undirected graph has 8 vertices and we run Depth-First Search (DFS) starting from vertex 1. How many tree edges are in the resulting DFS spanning tree, and what do non-tree back edges in a DFS on an undirected graph indicate?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "The DFS spanning tree contains exactly 8 - 1 = 7 tree edges. In an undirected graph, any back edge (connecting a vertex to an ancestor in the DFS tree other than its immediate parent) indicates the presence of a cycle in the graph.",
+    "Explanation": "Any spanning tree of a connected graph with n vertices has n - 1 edges. During undirected DFS, encountering an already-visited vertex that is not the current node's parent reveals an alternative path back to an ancestor, forming a cycle.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 7,
+    "Question": "Why does dynamic hashing (such as dynamic hashing with a directory or linear hashing) outperform static hashing when data volume fluctuates unpredictably over time?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "It eliminates all collisions regardless of load factor",
+      "B": "It grows or shrinks the address space incrementally without rehashing every key in one global pass",
+      "C": "It sorts all keys in ascending order inside every bucket",
+      "D": "It converts every bucket into a balanced height-balanced AVL tree"
+    },
+    "Correct Answer": "B",
+    "Explanation": "Static hashing uses a fixed number of buckets, causing long overflow chains when insertions surge or wasted space when deletions occur. Dynamic hashing adapts the number of addressable buckets incrementally as buckets overflow or underflow.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  },
+  {
+    "Question Number": 8,
+    "Question": "Compare melding two min-leftist trees of sizes n1 and n2 against merging two binary min-heaps of sizes n1 and n2. Which structure is superior for frequent priority-queue meld operations, and why?",
+    "Question Type": "Conceptual",
+    "Correct Answer": "A min-leftist tree is superior for frequent meld operations because it supports melding in O(log n1 + log n2) time by combining only along the right spines and restoring the leftist property. Merging two arbitrary binary min-heaps generally requires concatenating arrays and heapifying in O(n1 + n2) time.",
+    "Explanation": "Binary heaps rely on completeness, which is not preserved cheaply when uniting two heaps of arbitrary sizes. Leftist trees trade completeness for the leftist property (s(left) >= s(right)), bounding right-spine length logarithmically so meld runs in logarithmic time.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  },
+  {
+    "Question Number": 9,
+    "Question": "An application implements a double-ended priority queue (DEPQ) using a min-heap and a max-heap with correspondence pointers between twin entries. Trace what happens when the minimum element is deleted from the min-heap: what structural steps are required to keep both heaps synchronized and preserve valid heap order?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "1) Remove and return the root (minimum key) from the min-heap, moving the last min-heap element to the min-heap root and sifting down while updating correspondence pointers whenever elements swap. 2) Follow the deleted minimum node's correspondence pointer into the max-heap to locate that exact entry. 3) Delete that entry from the max-heap (replacing it with the max-heap's last element and restoring max-heap order via sift-up or sift-down, updating correspondence pointers on every swap).",
+    "Explanation": "A dual-heap DEPQ requires bidirectional pointers between matching elements so deleting from one heap can also purge the duplicate entry from the companion heap in O(log n) time without corrupting either heap's structural or ordering invariants.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 10,
+    "Question": "Consider a connected, undirected graph G = (V, E) with |V| = 10 and |E| = 9. Analyze whether G can contain a cycle, and determine the number of connected components in G if G is acyclic versus if G contains exactly one cycle.",
+    "Question Type": "Application-Based",
+    "Correct Answer": "A connected undirected graph with n vertices and n - 1 edges (here 10 vertices and 9 edges) is a tree and is strictly acyclic, so it has 1 connected component and no cycles. Note that a general (possibly disconnected) graph with 10 vertices and 9 edges can contain a cycle only if it is disconnected (for example, one component with k vertices and k edges having 1 cycle, leaving 10 - k vertices across one or more acyclic components). If G is given as connected with |V| = 10 and |E| = 9, it has 1 connected component and 0 cycles; if a connected graph on 10 vertices instead has a single cycle, it must have at least 10 edges (1 spanning tree's 9 edges plus 1 cycle-closing edge), still forming 1 connected component.",
+    "Explanation": "By fundamental graph/spanning-tree properties, a connected graph on n vertices has at least n - 1 edges; equality (|E| = n - 1) characterizes trees (connected and acyclic, 1 component). Adding 1 extra edge to a connected graph creates exactly 1 cycle while keeping it 1 connected component.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  }
+]
+  </script>
+
+  <!-- Non-Printable Toolbar for Exam Controls, Appendix Toggle, Print & JSON -->
+  <div class="no-print bg-navy text-white border-b border-navyLight sticky top-0 z-20 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-100">
+        <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-300/30 font-semibold">
+          1BCS305 • MOD 5
+        </span>
+        <span class="hidden sm:inline text-slate-300">University Examination Question Paper View</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="toggle-appendix-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="answer-key-appendix"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-300 text-navy hover:bg-amber-200 transition cursor-pointer"
+        >
+          Show Answer Key &amp; Explanations
+        </button>
+
+        <button
+          id="print-paper-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition cursor-pointer"
+        >
+          Print Question Paper
+        </button>
+
+        <button
+          id="toggle-json-panel-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="json-inspector-panel"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 transition cursor-pointer"
+        >
+          JSON Data
+        </button>
+
+        <button
+          id="copy-json-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-300/30 transition cursor-pointer"
+        >
+          Copy JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Printed Examination Sheet Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Status Feedback Banner (no-print) -->
+    <div id="status-banner" class="no-print hidden rounded-lg px-4 py-2.5 text-sm font-medium border" role="status" aria-live="polite"></div>
+
+    <!-- Collapsible JSON Inspector Drawer (no-print) -->
+    <section
+      id="json-inspector-panel"
+      aria-label="Structured JSON Data Inspector"
+      class="hidden no-print bg-[#0C1729] text-slate-100 rounded-xl border border-slate-800 shadow-md overflow-hidden"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#112038] border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h2 class="font-mono text-xs sm:text-sm font-medium text-slate-100">
+            #question-bank-json <span class="text-slate-400">(application/json • 10 items)</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="drawer-copy-json-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-white/10 hover:bg-white/15 text-white border border-white/15 transition cursor-pointer"
+          >
+            Copy JSON
+          </button>
+          <button
+            id="close-json-panel-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-medium bg-transparent hover:bg-white/10 text-slate-300 transition cursor-pointer"
+          >
+            Hide
+          </button>
+        </div>
+      </div>
+      <pre id="json-code-output" class="json-scroll p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[26rem] text-sky-100"></pre>
+    </section>
+
+    <!-- Authentic University Examination Question Paper Sheet -->
+    <article class="paper-sheet bg-surface border-2 border-navy/80 rounded-sm shadow-sm p-5 sm:p-8 md:p-10 space-y-6">
+
+      <!-- Formal University Examination Header Block -->
+      <header class="border-b-2 border-navy pb-5 space-y-4">
+        <div class="text-center space-y-1">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-muted">
+            Visvesvaraya Technological University • B.E. / B.Tech. Degree Examination
+          </p>
+          <h1 class="academic-title text-2xl sm:text-3xl font-bold tracking-tight text-navy">
+            MODEL / UNIT EXAMINATION QUESTION PAPER
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-ink">
+            Scheme: VTU 2025 Scheme &nbsp;|&nbsp; Module 5: Graphs, Hashing &amp; Priority Queues
+          </p>
+        </div>
+
+        <!-- Course Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-navy/50 divide-y sm:divide-y-0 sm:divide-x lg:divide-x divide-navy/40 text-xs sm:text-sm">
+          <div class="p-2.5 sm:p-3">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Course Code</span>
+            <span class="font-bold text-ink font-mono text-sm">1BCS305</span>
+          </div>
+          <div class="p-2.5 sm:p-3 lg:col-span-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Course Title</span>
+            <span class="font-bold text-ink">Data Structures and Applications</span>
+          </div>
+          <div class="p-2.5 sm:p-3">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Syllabus Module</span>
+            <span class="font-bold text-ink">Module 5</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 border border-t-0 border-navy/50 divide-x divide-navy/40 text-xs sm:text-sm bg-parchment/60">
+          <div class="p-2.5 sm:p-3">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Max. Marks</span>
+            <span id="header-max-marks" class="font-bold text-ink">25 Marks</span>
+          </div>
+          <div class="p-2.5 sm:p-3">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Duration</span>
+            <span class="font-bold text-ink">1 Hour</span>
+          </div>
+          <div class="p-2.5 sm:p-3">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Total Questions</span>
+            <span class="font-bold text-ink">10 (Q1 – Q10)</span>
+          </div>
+        </div>
+
+        <!-- General Instructions for Candidates -->
+        <div class="bg-parchment/75 border border-rule rounded-sm p-3.5 sm:p-4 text-xs sm:text-sm space-y-1.5">
+          <h2 class="font-bold uppercase tracking-wider text-xs text-navy">
+            General Instructions to Candidates:
+          </h2>
+          <ol class="list-decimal list-inside space-y-1 text-ink/95 leading-relaxed">
+            <li>Answer <strong>all ten (10) questions</strong> across Sections A, B, and C. Marks allotted are indicated on the right margin of each question.</li>
+            <li>For Multiple-Choice Questions (MCQs), select the single most appropriate option (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, or <strong>D</strong>).</li>
+            <li>For Conceptual and Application-Based questions, write clear, concise definitions, step-by-step traces, or analytical justifications as requested.</li>
+            <li>All questions are strictly confined to <strong>Module 5</strong> of <strong>1BCS305 (VTU 2025 Scheme)</strong>.</li>
+          </ol>
+        </div>
+      </header>
+
+      <!-- Structured Question Paper Sections Container (Sections A, B, C) -->
+      <div id="exam-sections-container" class="space-y-8"></div>
+
+      <!-- Formal End of Question Paper Marker -->
+      <div class="pt-4 border-t-2 border-navy text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-navy">
+          *** End of Question Paper ***
+        </p>
+      </div>
+    </article>
+
+    <!-- Toggleable Answer Key & Explanations Appendix (Hidden by Default for Clean Question Paper) -->
+    <section
+      id="answer-key-appendix"
+      aria-label="Answer Key and Explanations Appendix"
+      class="hidden print-break-before paper-sheet bg-surface border-2 border-navy/70 rounded-sm shadow-sm p-5 sm:p-8 space-y-6"
+    >
+      <header class="border-b-2 border-navy pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-muted">
+            1BCS305 • VTU 2025 Scheme • Module 5
+          </p>
+          <h2 class="academic-title text-2xl font-bold text-navy">
+            Appendix: Answer Key &amp; Detailed Explanations
+          </h2>
+        </div>
+        <button
+          id="hide-appendix-btn"
+          type="button"
+          class="no-print self-start sm:self-auto px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-parchment text-navy border border-rule hover:border-navy/40 transition cursor-pointer"
+        >
+          Hide Appendix
+        </button>
+      </header>
+
+      <div id="appendix-content" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-rule bg-surface/70 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-muted">
+      <div>
+        <span class="font-semibold text-ink">1BCS305 — Data Structures and Applications</span> • VTU 2025 Scheme • Module 5
+      </div>
+      <div>
+        Use <span class="font-semibold text-ink">Print Question Paper</span> for clean examination printing or PDF export.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Formal Examination Question Paper renderer for 1BCS305 (VTU 2025 Scheme, Module 5).
+     * Reads the exact 10 questions from #question-bank-json and organizes them into
+     * formal sections while keeping the Answer Key & Explanations appendix toggleable.
+     */
+    (function () {
+      'use strict';
+
+      const state = {
+        questions: [],
+        appendixVisible: false
+      };
+
+      const els = {
+        jsonScript: document.getElementById('question-bank-json'),
+        jsonCodeOutput: document.getElementById('json-code-output'),
+        jsonPanel: document.getElementById('json-inspector-panel'),
+        toggleJsonPanelBtn: document.getElementById('toggle-json-panel-btn'),
+        closeJsonPanelBtn: document.getElementById('close-json-panel-btn'),
+        copyJsonBtn: document.getElementById('copy-json-btn'),
+        drawerCopyJsonBtn: document.getElementById('drawer-copy-json-btn'),
+        toggleAppendixBtn: document.getElementById('toggle-appendix-btn'),
+        hideAppendixBtn: document.getElementById('hide-appendix-btn'),
+        printPaperBtn: document.getElementById('print-paper-btn'),
+        answerKeyAppendix: document.getElementById('answer-key-appendix'),
+        appendixContent: document.getElementById('appendix-content'),
+        examSectionsContainer: document.getElementById('exam-sections-container'),
+        headerMaxMarks: document.getElementById('header-max-marks'),
+        statusBanner: document.getElementById('status-banner')
+      };
+
+      /**
+       * Escapes HTML special characters to prevent markup injection.
+       * @param {string} str
+       * @returns {string}
+       */
+      function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Displays a non-intrusive status message banner.
+       * @param {string} message
+       * @param {'info'|'success'|'error'} variant
+       */
+      function showStatus(message, variant = 'info') {
+        if (!els.statusBanner) return;
+        const styles = {
+          info: 'bg-sky-50 text-sky-900 border-sky-200',
+          success: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+          error: 'bg-rose-50 text-rose-900 border-rose-200'
+        };
+        els.statusBanner.className = `no-print rounded-lg px-4 py-2.5 text-sm font-medium border ${styles[variant] || styles.info}`;
+        els.statusBanner.textContent = message;
+        els.statusBanner.classList.remove('hidden');
+
+        window.clearTimeout(showStatus._timer);
+        showStatus._timer = window.setTimeout(() => {
+          els.statusBanner.classList.add('hidden');
+        }, 3200);
+      }
+
+      /**
+       * Assigns standard examination marks based on difficulty tier.
+       * Level 1 (Easy): 1 Mark each (3 x 1 = 3)
+       * Level 2 (Medium): 2 Marks each (3 x 2 = 6)
+       * Level 3 (Difficult): 4 Marks each (4 x 4 = 16)
+       * Total = 25 Marks across 10 questions.
+       * @param {string} difficultyLevel
+       * @returns {number}
+       */
+      function getMarksForDifficulty(difficultyLevel) {
+        if (difficultyLevel === 'Level 1') return 1;
+        if (difficultyLevel === 'Level 2') return 2;
+        if (difficultyLevel === 'Level 3') return 4;
+        return 2;
+      }
+
+      /**
+       * Builds formal examination sections grouping the questions by difficulty tier
+       * while preserving exact question numbers (Q1 to Q10).
+       * @param {Array<Object>} questions
+       */
+      function buildExamSections(questions) {
+        const sectionSpecs = [
+          {
+            code: 'SECTION – A',
+            title: 'Level 1 (Easy) — Foundational Recall & Direct Application',
+            level: 'Level 1',
+            note: 'Each question carries 1 Mark.'
+          },
+          {
+            code: 'SECTION – B',
+            title: 'Level 2 (Medium) — Conceptual Understanding & Traversal / Tree Properties',
+            level: 'Level 2',
+            note: 'Each question carries 2 Marks.'
+          },
+          {
+            code: 'SECTION – C',
+            title: 'Level 3 (Difficult) — Comparative Analysis, Structural Design & Graph Reasoning',
+            level: 'Level 3',
+            note: 'Each question carries 4 Marks.'
+          }
+        ];
+
+        let totalMarks = 0;
+
+        const sectionsHtml = sectionSpecs
+          .map((sec) => {
+            const items = questions.filter((q) => q['Difficulty Level'] === sec.level);
+            if (items.length === 0) return '';
+
+            const sectionMarks = items.reduce(
+              (sum, item) => sum + getMarksForDifficulty(item['Difficulty Level']),
+              0
+            );
+            totalMarks += sectionMarks;
+
+            const questionsHtml = items
+              .map((q) => {
+                const qNum = q['Question Number'];
+                const marks = getMarksForDifficulty(q['Difficulty Level']);
+                const qType = q['Question Type'];
+                const cogLevel = q['Cognitive Level'];
+
+                let optionsBlock = '';
+                if (qType === 'MCQ' && q.Options && typeof q.Options === 'object') {
+                  const keys = ['A', 'B', 'C', 'D'].filter((k) =>
+                    Object.prototype.hasOwnProperty.call(q.Options, k)
+                  );
+                  optionsBlock = `
+                    <div class="mt-2.5 pl-4 sm:pl-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-ink">
+                      ${keys
+                        .map(
+                          (k) => `
+                        <div class="flex items-baseline gap-2">
+                          <span class="font-bold text-navy">(${escapeHtml(k)})</span>
+                          <span>${escapeHtml(q.Options[k])}</span>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div class="print-avoid-break py-3.5 border-b border-rule/80 last:border-b-0">
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="flex items-baseline gap-2.5 flex-1">
+                        <span class="font-bold text-sm sm:text-base text-navy shrink-0">
+                          Q${escapeHtml(String(qNum))}.
+                        </span>
+                        <p class="text-sm sm:text-[15px] font-medium text-ink leading-relaxed">
+                          ${escapeHtml(q.Question)}
+                        </p>
+                      </div>
+                      <div class="shrink-0 text-right space-y-0.5">
+                        <div class="text-xs sm:text-sm font-bold text-navy">[${marks} ${marks === 1 ? 'Mark' : 'Marks'}]</div>
+                        <div class="no-print text-[11px] font-medium text-muted">${escapeHtml(qType)} • ${escapeHtml(cogLevel)}</div>
+                      </div>
+                    </div>
+                    ${optionsBlock}
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <section aria-label="${escapeHtml(sec.code)}" class="space-y-2">
+                <div class="bg-parchment border-y border-navy/60 px-3.5 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <div>
+                    <span class="font-bold text-xs sm:text-sm tracking-wider text-navy">${escapeHtml(sec.code)}:</span>
+                    <span class="font-semibold text-xs sm:text-sm text-ink ml-1">${escapeHtml(sec.title)}</span>
+                  </div>
+                  <span class="text-xs font-semibold text-muted">${escapeHtml(sec.note)} (Subtotal: ${sectionMarks} Marks)</span>
+                </div>
+                <div class="px-1 sm:px-2">
+                  ${questionsHtml}
+                </div>
+              </section>
+            `;
+          })
+          .join('');
+
+        if (els.headerMaxMarks) {
+          els.headerMaxMarks.textContent = `${totalMarks} Marks`;
+        }
+        els.examSectionsContainer.innerHTML = sectionsHtml;
+      }
+
+      /**
+       * Renders the Answer Key & Explanations appendix containing all 10 items.
+       * @param {Array<Object>} questions
+       */
+      function renderAppendix(questions) {
+        els.appendixContent.innerHTML = questions
+          .map((q) => {
+            const qNum = q['Question Number'];
+            return `
+              <div class="print-avoid-break rounded-sm border border-rule bg-parchment/60 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule/80 pb-1.5">
+                  <span class="text-sm font-bold text-navy">
+                    Question ${escapeHtml(String(qNum))} — ${escapeHtml(q['Question Type'])}
+                  </span>
+                  <span class="text-xs font-semibold text-muted">
+                    ${escapeHtml(q['Difficulty Level'])} &nbsp;|&nbsp; Cognitive Level: ${escapeHtml(q['Cognitive Level'])}
+                  </span>
+                </div>
+                <p class="text-sm font-semibold text-ink leading-relaxed">
+                  <span class="text-navy">Answer:</span> ${escapeHtml(q['Correct Answer'])}
+                </p>
+                <p class="text-sm text-ink/90 leading-relaxed">
+                  <span class="font-semibold text-muted">Explanation:</span> ${escapeHtml(q.Explanation)}
+                </p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /**
+       * Toggles visibility of the Answer Key & Explanations appendix.
+       * @param {boolean=} forceShow
+       */
+      function setAppendixVisibility(forceShow) {
+        state.appendixVisible =
+          typeof forceShow === 'boolean' ? forceShow : !state.appendixVisible;
+
+        if (state.appendixVisible) {
+          els.answerKeyAppendix.classList.remove('hidden');
+          els.toggleAppendixBtn.setAttribute('aria-expanded', 'true');
+          els.toggleAppendixBtn.textContent = 'Hide Answer Key & Explanations';
+        } else {
+          els.answerKeyAppendix.classList.add('hidden');
+          els.toggleAppendixBtn.setAttribute('aria-expanded', 'false');
+          els.toggleAppendixBtn.textContent = 'Show Answer Key & Explanations';
+        }
+      }
+
+      /**
+       * Toggles visibility of the JSON inspector drawer.
+       * @param {boolean=} forceOpen
+       */
+      function toggleJsonPanel(forceOpen) {
+        const isHidden = els.jsonPanel.classList.contains('hidden');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+
+        if (shouldOpen) {
+          els.jsonPanel.classList.remove('hidden');
+          els.toggleJsonPanelBtn.setAttribute('aria-expanded', 'true');
+          els.toggleJsonPanelBtn.textContent = 'Hide JSON';
+        } else {
+          els.jsonPanel.classList.add('hidden');
+          els.toggleJsonPanelBtn.setAttribute('aria-expanded', 'false');
+          els.toggleJsonPanelBtn.textContent = 'JSON Data';
+        }
+      }
+
+      /**
+       * Copies the canonical JSON string to the clipboard via execCommand fallback.
+       */
+      function copyJsonPayload() {
+        const rawJson = els.jsonCodeOutput ? els.jsonCodeOutput.textContent : '';
+        if (!rawJson) {
+          showStatus('JSON payload is empty and could not be copied.', 'error');
+          return;
+        }
+
+        try {
+          const tempTextArea = document.createElement('textarea');
+          tempTextArea.value = rawJson;
+          tempTextArea.setAttribute('readonly', '');
+          tempTextArea.style.position = 'fixed';
+          tempTextArea.style.left = '-9999px';
+          document.body.appendChild(tempTextArea);
+          tempTextArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempTextArea);
+
+          if (copied) {
+            showStatus('Copied exact 1BCS305 Module 5 JSON array (10 questions) to clipboard.', 'success');
+          } else {
+            showStatus('Unable to copy automatically in this browser frame.', 'error');
+          }
+        } catch (err) {
+          showStatus('Clipboard copy error: ' + err.message, 'error');
+        }
+      }
+
+      /**
+       * Binds UI controls for appendix toggle, printing, and JSON drawer/copy.
+       */
+      function bindEvents() {
+        els.toggleAppendixBtn.addEventListener('click', () => setAppendixVisibility());
+        els.hideAppendixBtn.addEventListener('click', () => setAppendixVisibility(false));
+
+        els.printPaperBtn.addEventListener('click', () => {
+          window.print();
+        });
+
+        els.toggleJsonPanelBtn.addEventListener('click', () => toggleJsonPanel());
+        els.closeJsonPanelBtn.addEventListener('click', () => toggleJsonPanel(false));
+        els.copyJsonBtn.addEventListener('click', copyJsonPayload);
+        els.drawerCopyJsonBtn.addEventListener('click', copyJsonPayload);
+      }
+
+      /**
+       * Parses embedded JSON and initializes the formal examination paper and appendix.
+       */
+      function init() {
+        try {
+          const rawText = els.jsonScript ? els.jsonScript.textContent.trim() : '[]';
+          const parsed = JSON.parse(rawText);
+
+          if (!Array.isArray(parsed)) {
+            throw new Error('Embedded JSON root must be an array.');
+          }
+
+          state.questions = parsed;
+          els.jsonCodeOutput.textContent = JSON.stringify(parsed, null, 2);
+
+          buildExamSections(parsed);
+          renderAppendix(parsed);
+          bindEvents();
+        } catch (err) {
+          els.examSectionsContainer.innerHTML = `
+            <div class="rounded-lg border border-rose-200 bg-rose-50 p-5 text-rose-900 text-sm">
+              <p class="font-semibold">Failed to load examination question paper JSON.</p>
+              <p class="mt-1 font-mono text-xs">${escapeHtml(err.message)}</p>
+            </div>
+          `;
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
