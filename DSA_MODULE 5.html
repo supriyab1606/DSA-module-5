@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1BCS305 Module 5 Question Bank — VTU 2025 Scheme</title>
+
+  <!-- Load Inter and JetBrains Mono for crisp academic typography and structured JSON inspection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            parchment: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#10213A',
+            muted: '#4B5B73',
+            navy: '#14284B',
+            navyLight: '#1E3A6A',
+            rule: '#E2DDD3'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle academic styling enhancements beyond Tailwind utility classes */
+    body {
+      background-color: #FAF8F5;
+      color: #10213A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .academic-title {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    /* Custom scrollbar for JSON code inspector */
+    .json-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .json-scroll::-webkit-scrollbar-track {
+      background: #0F1C31;
+      border-radius: 6px;
+    }
+
+    .json-scroll::-webkit-scrollbar-thumb {
+      background: #2C4369;
+      border-radius: 6px;
+    }
+
+    .json-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3D5A8A;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-navy selection:text-white">
+
+  <!-- Embedded Structured JSON Payload (10 Questions: 3 Level 1, 3 Level 2, 4 Level 3) -->
+  <script id="question-bank-json" type="application/json">
+[
+  {
+    "Question Number": 1,
+    "Question": "In a graph abstract data type (ADT), which representation uses an adjacency list with one linked list per vertex and requires O(n + e) space for an undirected graph with n vertices and e edges?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "Adjacency matrix representation",
+      "B": "Adjacency list representation",
+      "C": "Complete binary heap array",
+      "D": "Directoryless hash table"
+    },
+    "Correct Answer": "B",
+    "Explanation": "An adjacency list maintains n head pointers (one per vertex) and stores each undirected edge (u, v) in the lists of both u and v, resulting in O(n + 2e) = O(n + e) space.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Remember"
+  },
+  {
+    "Question Number": 2,
+    "Question": "What is a single-ended priority queue, and how does it differ in extract/delete operation from a double-ended priority queue (DEPQ)?",
+    "Question Type": "Conceptual",
+    "Correct Answer": "A single-ended priority queue supports insertion and removal of only one extreme element (either the minimum-priority element via a min-priority queue or the maximum-priority element via a max-priority queue), whereas a double-ended priority queue (DEPQ) supports removal of both the minimum-priority and maximum-priority elements.",
+    "Explanation": "A min-priority queue removes the element with the smallest key and a max-priority queue removes the element with the largest key. A DEPQ unifies both capabilities in a single structure so both min and max elements can be queried/deleted efficiently.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 3,
+    "Question": "In static hashing with a hash table of size b = 11 using the division hash function h(k) = k mod 11, which home bucket does key k = 37 map to?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "Bucket 4 (since 37 mod 11 = 4).",
+    "Explanation": "Dividing 37 by 11 gives quotient 3 (3 × 11 = 33) and remainder 4. Therefore, bucket 4 is the home bucket for key 37.",
+    "Difficulty Level": "Level 1",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 4,
+    "Question": "Which graph traversal strategy uses a queue to explore vertices level-by-level and naturally identifies connected components in an undirected graph?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "Breadth-First Search (BFS)",
+      "B": "Depth-First Search (DFS)",
+      "C": "Leftist meld traversal",
+      "D": "Extendible directory split"
+    },
+    "Correct Answer": "A",
+    "Explanation": "Breadth-First Search (BFS) visits unvisited neighbors of a vertex before moving deeper, using a FIFO queue. Repeating BFS from unvisited vertices traverses each connected component completely.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 5,
+    "Question": "Define the shortest path length (s) of a node x in a binary tree for a leftist tree, and state the leftist tree property.",
+    "Question Type": "Conceptual",
+    "Correct Answer": "The shortest path length s(x) of a node x is the length of a shortest path from x to a node with no children (an external/null node in extended binary tree terms: 0 if x has a null child, or 1 + min(s(left(x)), s(right(x))) otherwise). A binary tree is a leftist tree if, for every node x, s(left(x)) >= s(right(x)).",
+    "Explanation": "Because s(left(x)) >= s(right(x)) at every node, the right spine is always the shortest path to an empty subtree and is guaranteed to have length at most floor(log2(n + 1)), enabling O(log n) melding.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Understand"
+  },
+  {
+    "Question Number": 6,
+    "Question": "Suppose a connected undirected graph has 8 vertices and we run Depth-First Search (DFS) starting from vertex 1. How many tree edges are in the resulting DFS spanning tree, and what do non-tree back edges in a DFS on an undirected graph indicate?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "The DFS spanning tree contains exactly 8 - 1 = 7 tree edges. In an undirected graph, any back edge (connecting a vertex to an ancestor in the DFS tree other than its immediate parent) indicates the presence of a cycle in the graph.",
+    "Explanation": "Any spanning tree of a connected graph with n vertices has n - 1 edges. During undirected DFS, encountering an already-visited vertex that is not the current node's parent reveals an alternative path back to an ancestor, forming a cycle.",
+    "Difficulty Level": "Level 2",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 7,
+    "Question": "Why does dynamic hashing (such as dynamic hashing with a directory or linear hashing) outperform static hashing when data volume fluctuates unpredictably over time?",
+    "Question Type": "MCQ",
+    "Options": {
+      "A": "It eliminates all collisions regardless of load factor",
+      "B": "It grows or shrinks the address space incrementally without rehashing every key in one global pass",
+      "C": "It sorts all keys in ascending order inside every bucket",
+      "D": "It converts every bucket into a balanced height-balanced AVL tree"
+    },
+    "Correct Answer": "B",
+    "Explanation": "Static hashing uses a fixed number of buckets, causing long overflow chains when insertions surge or wasted space when deletions occur. Dynamic hashing adapts the number of addressable buckets incrementally as buckets overflow or underflow.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  },
+  {
+    "Question Number": 8,
+    "Question": "Compare melding two min-leftist trees of sizes n1 and n2 against merging two binary min-heaps of sizes n1 and n2. Which structure is superior for frequent priority-queue meld operations, and why?",
+    "Question Type": "Conceptual",
+    "Correct Answer": "A min-leftist tree is superior for frequent meld operations because it supports melding in O(log n1 + log n2) time by combining only along the right spines and restoring the leftist property. Merging two arbitrary binary min-heaps generally requires concatenating arrays and heapifying in O(n1 + n2) time.",
+    "Explanation": "Binary heaps rely on completeness, which is not preserved cheaply when uniting two heaps of arbitrary sizes. Leftist trees trade completeness for the leftist property (s(left) >= s(right)), bounding right-spine length logarithmically so meld runs in logarithmic time.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  },
+  {
+    "Question Number": 9,
+    "Question": "An application implements a double-ended priority queue (DEPQ) using a min-heap and a max-heap with correspondence pointers between twin entries. Trace what happens when the minimum element is deleted from the min-heap: what structural steps are required to keep both heaps synchronized and preserve valid heap order?",
+    "Question Type": "Application-Based",
+    "Correct Answer": "1) Remove and return the root (minimum key) from the min-heap, moving the last min-heap element to the min-heap root and sifting down while updating correspondence pointers whenever elements swap. 2) Follow the deleted minimum node's correspondence pointer into the max-heap to locate that exact entry. 3) Delete that entry from the max-heap (replacing it with the max-heap's last element and restoring max-heap order via sift-up or sift-down, updating correspondence pointers on every swap).",
+    "Explanation": "A dual-heap DEPQ requires bidirectional pointers between matching elements so deleting from one heap can also purge the duplicate entry from the companion heap in O(log n) time without corrupting either heap's structural or ordering invariants.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Apply"
+  },
+  {
+    "Question Number": 10,
+    "Question": "Consider a connected, undirected graph G = (V, E) with |V| = 10 and |E| = 9. Analyze whether G can contain a cycle, and determine the number of connected components in G if G is acyclic versus if G contains exactly one cycle.",
+    "Question Type": "Application-Based",
+    "Correct Answer": "A connected undirected graph with n vertices and n - 1 edges (here 10 vertices and 9 edges) is a tree and is strictly acyclic, so it has 1 connected component and no cycles. Note that a general (possibly disconnected) graph with 10 vertices and 9 edges can contain a cycle only if it is disconnected (for example, one component with k vertices and k edges having 1 cycle, leaving 10 - k vertices across one or more acyclic components). If G is given as connected with |V| = 10 and |E| = 9, it has 1 connected component and 0 cycles; if a connected graph on 10 vertices instead has a single cycle, it must have at least 10 edges (1 spanning tree's 9 edges plus 1 cycle-closing edge), still forming 1 connected component.",
+    "Explanation": "By fundamental graph/spanning-tree properties, a connected graph on n vertices has at least n - 1 edges; equality (|E| = n - 1) characterizes trees (connected and acyclic, 1 component). Adding 1 extra edge to a connected graph creates exactly 1 cycle while keeping it 1 connected component.",
+    "Difficulty Level": "Level 3",
+    "Cognitive Level": "Analyze"
+  }
+]
+  </script>
+
+  <!-- Top Academic Header -->
+  <header class="bg-navy text-white border-b border-navyLight">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div class="space-y-2.5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider uppercase text-amber-200/95">
+            <span class="px-2.5 py-1 rounded bg-white/10 border border-white/15">VTU 2025 Scheme</span>
+            <span class="px-2.5 py-1 rounded bg-white/10 border border-white/15">Course Code: 1BCS305</span>
+            <span class="px-2.5 py-1 rounded bg-amber-400/20 text-amber-200 border border-amber-300/30">Module 5</span>
+          </div>
+          <h1 class="academic-title text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            Data Structures and Applications
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+            Examination Question Bank covering <span class="font-medium text-white">Graphs</span> (Graph ADT, BFS, DFS, Spanning Trees &amp; Connected Components),
+            <span class="font-medium text-white">Hashing</span> (Introduction, Static &amp; Dynamic Hashing), and
+            <span class="font-medium text-white">Priority Queues</span> (Single &amp; Double-Ended Priority Queues, Leftist Trees).
+          </p>
+        </div>
+
+        <!-- Difficulty Distribution Summary Cards -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0" aria-label="Difficulty distribution summary">
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Level 1</div>
+            <div class="text-xl font-bold text-white mt-0.5">3 <span class="text-xs font-normal text-slate-300">Easy</span></div>
+          </div>
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Level 2</div>
+            <div class="text-xl font-bold text-white mt-0.5">3 <span class="text-xs font-normal text-slate-300">Medium</span></div>
+          </div>
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-rose-200 font-semibold">Level 3</div>
+            <div class="text-xl font-bold text-white mt-0.5">4 <span class="text-xs font-normal text-slate-300">Difficult</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Control Bar: Difficulty Filters, Question Type Filters, Answer Toggle, and JSON Drawer Toggle -->
+    <section aria-label="Question filter and view controls" class="no-print bg-surface rounded-xl border border-rule shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Difficulty Filter Group -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-muted">Filter by Difficulty</span>
+          <div id="difficulty-filters" class="flex flex-wrap gap-2" role="group" aria-label="Difficulty level filter">
+            <button type="button" data-difficulty="All" class="diff-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              All (10)
+            </button>
+            <button type="button" data-difficulty="Level 1" class="diff-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              Level 1 (3)
+            </button>
+            <button type="button" data-difficulty="Level 2" class="diff-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              Level 2 (3)
+            </button>
+            <button type="button" data-difficulty="Level 3" class="diff-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              Level 3 (4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Type Filter Group -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-muted">Filter by Question Type</span>
+          <div id="type-filters" class="flex flex-wrap gap-2" role="group" aria-label="Question type filter">
+            <button type="button" data-type="All" class="type-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              All Types
+            </button>
+            <button type="button" data-type="MCQ" class="type-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              MCQ
+            </button>
+            <button type="button" data-type="Conceptual" class="type-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              Conceptual
+            </button>
+            <button type="button" data-type="Application-Based" class="type-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer">
+              Application-Based
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Actions Bar -->
+      <div class="pt-3 border-t border-rule flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div id="result-counter" class="text-sm text-muted font-medium">
+          Showing <span class="text-ink font-semibold">10</span> of <span class="text-ink font-semibold">10</span> questions
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="toggle-all-answers-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white hover:bg-navyLight transition shadow-xs cursor-pointer"
+          >
+            Show All Answers &amp; Explanations
+          </button>
+
+          <button
+            id="toggle-json-panel-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="json-inspector-panel"
+            class="px-4 py-2 rounded-lg text-sm font-semibold bg-parchment text-navy border border-rule hover:border-navy/40 transition cursor-pointer"
+          >
+            Inspect JSON Payload
+          </button>
+
+          <button
+            id="copy-json-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer"
+          >
+            Copy JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Non-intrusive Status Feedback Banner (replaces alert/confirm) -->
+      <div id="status-banner" class="hidden rounded-lg px-3.5 py-2.5 text-sm font-medium border" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Collapsible / Expandable Structured JSON Inspector Panel -->
+    <section
+      id="json-inspector-panel"
+      aria-label="Structured JSON Data Inspector"
+      class="hidden no-print bg-[#0C1729] text-slate-100 rounded-xl border border-slate-800 shadow-md overflow-hidden"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#112038] border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h2 class="font-mono text-xs sm:text-sm font-medium text-slate-100">
+            #question-bank-json <span class="text-slate-400">(application/json • 10 items)</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="drawer-copy-json-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-white/10 hover:bg-white/15 text-white border border-white/15 transition cursor-pointer"
+          >
+            Copy JSON
+          </button>
+          <button
+            id="close-json-panel-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-medium bg-transparent hover:bg-white/10 text-slate-300 transition cursor-pointer"
+          >
+            Hide
+          </button>
+        </div>
+      </div>
+      <pre id="json-code-output" class="json-scroll p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[28rem] text-sky-100"></pre>
+    </section>
+
+    <!-- Question List Container -->
+    <section id="questions-container" aria-label="Examination questions" class="space-y-5"></section>
+
+    <!-- Empty State Message (shown when filter combination yields 0 questions) -->
+    <div id="empty-state" class="hidden bg-surface rounded-xl border border-rule p-8 text-center space-y-3">
+      <h2 class="academic-title text-xl font-bold text-ink">No Matching Questions Found</h2>
+      <p class="text-sm text-muted max-w-md mx-auto">
+        No questions in Module 5 match the selected difficulty level and question type together. Reset filters to view all 10 questions.
+      </p>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="mt-2 px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white hover:bg-navyLight transition cursor-pointer"
+      >
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Academic Footer -->
+  <footer class="border-t border-rule bg-surface/70 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-muted">
+      <div>
+        <span class="font-semibold text-ink">1BCS305 — Data Structures and Applications</span> • VTU 2025 Scheme • Module 5
+      </div>
+      <div>
+        Aligned with <span class="italic">Fundamentals of Data Structures in C</span> (Horowitz, Sahni, Anderson-Freed)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Application state and initialization for the 1BCS305 Module 5 Question Bank.
+     * Reads the canonical JSON array directly from <script id="question-bank-json">.
+     */
+    (function () {
+      'use strict';
+
+      const state = {
+        questions: [],
+        difficultyFilter: 'All',
+        typeFilter: 'All',
+        showAllAnswers: false,
+        revealedIds: new Set(),
+        selectedMcqOption: new Map(), // questionNumber -> 'A' | 'B' | 'C' | 'D'
+        selfCheckNotes: new Map()   // questionNumber -> string
+      };
+
+      // Cached DOM references
+      const els = {
+        jsonScript: document.getElementById('question-bank-json'),
+        jsonCodeOutput: document.getElementById('json-code-output'),
+        jsonPanel: document.getElementById('json-inspector-panel'),
+        toggleJsonPanelBtn: document.getElementById('toggle-json-panel-btn'),
+        closeJsonPanelBtn: document.getElementById('close-json-panel-btn'),
+        copyJsonBtn: document.getElementById('copy-json-btn'),
+        drawerCopyJsonBtn: document.getElementById('drawer-copy-json-btn'),
+        toggleAllAnswersBtn: document.getElementById('toggle-all-answers-btn'),
+        resetFiltersBtn: document.getElementById('reset-filters-btn'),
+        questionsContainer: document.getElementById('questions-container'),
+        emptyState: document.getElementById('empty-state'),
+        resultCounter: document.getElementById('result-counter'),
+        statusBanner: document.getElementById('status-banner'),
+        diffButtons: Array.from(document.querySelectorAll('.diff-btn')),
+        typeButtons: Array.from(document.querySelectorAll('.type-btn'))
+      };
+
+      /**
+       * Escapes HTML special characters to prevent markup injection when rendering text.
+       * @param {string} str
+       * @returns {string}
+       */
+      function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Displays a non-intrusive status message banner inside the control card.
+       * @param {string} message
+       * @param {'info'|'success'|'error'} variant
+       */
+      function showStatus(message, variant = 'info') {
+        if (!els.statusBanner) return;
+        const styles = {
+          info: 'bg-sky-50 text-sky-900 border-sky-200',
+          success: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+          error: 'bg-rose-50 text-rose-900 border-rose-200'
+        };
+        els.statusBanner.className = `rounded-lg px-3.5 py-2.5 text-sm font-medium border ${styles[variant] || styles.info}`;
+        els.statusBanner.textContent = message;
+        els.statusBanner.classList.remove('hidden');
+
+        window.clearTimeout(showStatus._timer);
+        showStatus._timer = window.setTimeout(() => {
+          els.statusBanner.classList.add('hidden');
+        }, 3200);
+      }
+
+      /**
+       * Returns Tailwind badge classes for a given difficulty level.
+       * @param {string} level
+       */
+      function getDifficultyBadgeClass(level) {
+        switch (level) {
+          case 'Level 1':
+            return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          case 'Level 2':
+            return 'bg-amber-50 text-amber-800 border-amber-200';
+          case 'Level 3':
+            return 'bg-rose-50 text-rose-800 border-rose-200';
+          default:
+            return 'bg-slate-100 text-slate-800 border-slate-200';
+        }
+      }
+
+      /**
+       * Returns Tailwind badge classes for a given cognitive level.
+       * @param {string} cog
+       */
+      function getCognitiveBadgeClass(cog) {
+        switch (cog) {
+          case 'Remember':
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+          case 'Understand':
+            return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+          case 'Apply':
+            return 'bg-cyan-50 text-cyan-800 border-cyan-200';
+          case 'Analyze':
+            return 'bg-purple-50 text-purple-800 border-purple-200';
+          default:
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+      }
+
+      /**
+       * Returns Tailwind badge classes for question type.
+       * @param {string} qType
+       */
+      function getTypeBadgeClass(qType) {
+        switch (qType) {
+          case 'MCQ':
+            return 'bg-navy/10 text-navy border-navy/20';
+          case 'Conceptual':
+            return 'bg-amber-100/70 text-amber-950 border-amber-300/70';
+          case 'Application-Based':
+            return 'bg-teal-50 text-teal-800 border-teal-200';
+          default:
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+      }
+
+      /**
+       * Filters questions according to active difficulty and type criteria.
+       * @returns {Array<Object>}
+       */
+      function getFilteredQuestions() {
+        return state.questions.filter((q) => {
+          const matchDiff =
+            state.difficultyFilter === 'All' || q['Difficulty Level'] === state.difficultyFilter;
+          const matchType =
+            state.typeFilter === 'All' || q['Question Type'] === state.typeFilter;
+          return matchDiff && matchType;
+        });
+      }
+
+      /**
+       * Updates visual active states of difficulty and question type buttons.
+       */
+      function updateFilterButtonStyles() {
+        const activeClass = 'bg-navy text-white border-navy shadow-2xs';
+        const inactiveClass = 'bg-parchment text-ink border-rule hover:border-navy/40';
+
+        els.diffButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-difficulty') === state.difficultyFilter;
+          btn.className = `diff-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer ${
+            isSelected ? activeClass : inactiveClass
+          }`;
+        });
+
+        els.typeButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-type') === state.typeFilter;
+          btn.className = `type-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition cursor-pointer ${
+            isSelected ? activeClass : inactiveClass
+          }`;
+        });
+      }
+
+      /**
+       * Renders a single question card with full metadata, interactive controls, and answer block.
+       * @param {Object} q
+       * @returns {string}
+       */
+      function renderQuestionCard(q) {
+        const qNum = q['Question Number'];
+        const qType = q['Question Type'];
+        const diffLevel = q['Difficulty Level'];
+        const cogLevel = q['Cognitive Level'];
+        const isRevealed = state.showAllAnswers || state.revealedIds.has(qNum);
+        const selectedOpt = state.selectedMcqOption.get(qNum) || '';
+        const savedNote = state.selfCheckNotes.get(qNum) || '';
+
+        let interactiveSectionHtml = '';
+
+        if (qType === 'MCQ' && q.Options && typeof q.Options === 'object') {
+          const optionKeys = ['A', 'B', 'C', 'D'];
+          const optionsHtml = optionKeys
+            .filter((key) => Object.prototype.hasOwnProperty.call(q.Options, key))
+            .map((key) => {
+              const optionText = q.Options[key];
+              const isPicked = selectedOpt === key;
+              const isCorrectOption = q['Correct Answer'] === key;
+
+              let optionCardClass =
+                'bg-parchment/70 border-rule hover:border-navy/45 text-ink';
+
+              if (isRevealed && isCorrectOption) {
+                optionCardClass =
+                  'bg-emerald-50/90 border-emerald-400 text-emerald-950 ring-1 ring-emerald-300';
+              } else if (isRevealed && isPicked && !isCorrectOption) {
+                optionCardClass =
+                  'bg-rose-50/90 border-rose-300 text-rose-950 ring-1 ring-rose-200';
+              } else if (isPicked) {
+                optionCardClass =
+                  'bg-navy/5 border-navy text-ink ring-1 ring-navy/30';
+              }
+
+              const badgeClass =
+                isRevealed && isCorrectOption
+                  ? 'bg-emerald-700 text-white border-emerald-700'
+                  : isRevealed && isPicked && !isCorrectOption
+                  ? 'bg-rose-700 text-white border-rose-700'
+                  : isPicked
+                  ? 'bg-navy text-white border-navy'
+                  : 'bg-white text-navy border-rule';
+
+              return `
+                <button
+                  type="button"
+                  data-action="select-mcq"
+                  data-qnum="${qNum}"
+                  data-option="${key}"
+                  class="w-full text-left flex items-start gap-3 p-3 rounded-lg border transition cursor-pointer ${optionCardClass}"
+                >
+                  <span class="shrink-0 w-7 h-7 rounded-md border text-xs font-bold flex items-center justify-center mt-0.5 ${badgeClass}">
+                    ${escapeHtml(key)}
+                  </span>
+                  <span class="text-sm sm:text-[15px] leading-relaxed flex-1">
+                    ${escapeHtml(optionText)}
+                  </span>
+                  ${
+                    isRevealed && isCorrectOption
+                      ? '<span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">Correct</span>'
+                      : ''
+                  }
+                </button>
+              `;
+            })
+            .join('');
+
+          const choiceFeedback =
+            selectedOpt && !isRevealed
+              ? `<p class="text-xs text-muted mt-2">
+                   Selected option <span class="font-semibold text-ink">${escapeHtml(selectedOpt)}</span>. Click <span class="font-semibold text-ink">Reveal Answer</span> below to verify.
+                 </p>`
+              : '';
+
+          interactiveSectionHtml = `
+            <div class="mt-4 space-y-2" role="group" aria-label="Options for Question ${qNum}">
+              ${optionsHtml}
+            </div>
+            ${choiceFeedback}
+          `;
+        } else {
+          // Conceptual or Application-Based self-check response area
+          const labelText =
+            qType === 'Application-Based'
+              ? 'Working / Trace / Solution Notes (Self-Check)'
+              : 'Draft Key Points Before Revealing Model Answer';
+
+          interactiveSectionHtml = `
+            <div class="mt-4 no-print">
+              <label for="note-${qNum}" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                ${escapeHtml(labelText)}
+              </label>
+              <textarea
+                id="note-${qNum}"
+                rows="2"
+                data-action="self-note"
+                data-qnum="${qNum}"
+                placeholder="Write your points or step-by-step trace here for exam practice..."
+                class="w-full rounded-lg border border-rule bg-parchment/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:bg-white focus:border-navy transition"
+              >${escapeHtml(savedNote)}</textarea>
+            </div>
+          `;
+        }
+
+        const answerBlockHtml = isRevealed
+          ? `
+            <div class="mt-4 rounded-xl bg-parchment border border-rule p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy">
+                  Correct Answer
+                </span>
+                <span class="text-xs font-mono text-muted">Question #${qNum}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-ink leading-relaxed">
+                ${escapeHtml(q['Correct Answer'])}
+              </p>
+              <div class="pt-2 border-t border-rule/80">
+                <span class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
+                  Explanation
+                </span>
+                <p class="text-sm text-ink/90 leading-relaxed">
+                  ${escapeHtml(q.Explanation)}
+                </p>
+              </div>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="bg-surface rounded-xl border border-rule shadow-xs p-5 sm:p-6 transition hover:border-navy/30">
+            <!-- Top Metadata Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-rule/80">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-navy text-white">
+                  Q${escapeHtml(String(qNum))}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border ${getDifficultyBadgeClass(diffLevel)}">
+                  ${escapeHtml(diffLevel)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border ${getCognitiveBadgeClass(cogLevel)}">
+                  ${escapeHtml(cogLevel)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border ${getTypeBadgeClass(qType)}">
+                  ${escapeHtml(qType)}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                data-action="toggle-single"
+                data-qnum="${qNum}"
+                class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                  isRevealed
+                    ? 'bg-navy text-white border-navy hover:bg-navyLight'
+                    : 'bg-parchment text-navy border-rule hover:border-navy/40'
+                }"
+              >
+                ${isRevealed ? 'Hide Answer' : 'Reveal Answer'}
+              </button>
+            </div>
+
+            <!-- Question Stem -->
+            <div class="mt-4">
+              <h2 class="text-base sm:text-[17px] font-semibold text-ink leading-snug">
+                ${escapeHtml(q.Question)}
+              </h2>
+            </div>
+
+            <!-- Options or Self-Check Input -->
+            ${interactiveSectionHtml}
+
+            <!-- Correct Answer & Explanation -->
+            ${answerBlockHtml}
+          </article>
+        `;
+      }
+
+      /**
+       * Re-renders the filtered question cards, counter, and answer toggle button label.
+       */
+      function renderQuestions() {
+        updateFilterButtonStyles();
+
+        const filtered = getFilteredQuestions();
+        const total = state.questions.length;
+
+        els.resultCounter.innerHTML = `Showing <span class="text-ink font-semibold">${filtered.length}</span> of <span class="text-ink font-semibold">${total}</span> questions`;
+
+        els.toggleAllAnswersBtn.textContent = state.showAllAnswers
+          ? 'Hide All Answers & Explanations'
+          : 'Show All Answers & Explanations';
+
+        if (filtered.length === 0) {
+          els.questionsContainer.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.questionsContainer.innerHTML = filtered.map(renderQuestionCard).join('');
+      }
+
+      /**
+       * Copies the canonical JSON string to the user's clipboard using execCommand fallback
+       * for reliable behavior inside sandboxed/embedded frames.
+       */
+      function copyJsonPayload() {
+        const rawJson = els.jsonCodeOutput ? els.jsonCodeOutput.textContent : '';
+        if (!rawJson) {
+          showStatus('JSON payload is empty and could not be copied.', 'error');
+          return;
+        }
+
+        try {
+          const tempTextArea = document.createElement('textarea');
+          tempTextArea.value = rawJson;
+          tempTextArea.setAttribute('readonly', '');
+          tempTextArea.style.position = 'fixed';
+          tempTextArea.style.left = '-9999px';
+          document.body.appendChild(tempTextArea);
+          tempTextArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempTextArea);
+
+          if (copied) {
+            showStatus('Copied exact 1BCS305 Module 5 JSON array (10 questions) to clipboard.', 'success');
+          } else {
+            showStatus('Unable to copy automatically in this browser context. Use the JSON inspector to select text.', 'error');
+          }
+        } catch (err) {
+          showStatus('Clipboard copy encountered an error: ' + err.message, 'error');
+        }
+      }
+
+      /**
+       * Toggles visibility of the embedded JSON inspector drawer.
+       * @param {boolean=} forceOpen
+       */
+      function toggleJsonPanel(forceOpen) {
+        const isCurrentlyHidden = els.jsonPanel.classList.contains('hidden');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isCurrentlyHidden;
+
+        if (shouldOpen) {
+          els.jsonPanel.classList.remove('hidden');
+          els.toggleJsonPanelBtn.setAttribute('aria-expanded', 'true');
+          els.toggleJsonPanelBtn.textContent = 'Hide JSON Payload';
+        } else {
+          els.jsonPanel.classList.add('hidden');
+          els.toggleJsonPanelBtn.setAttribute('aria-expanded', 'false');
+          els.toggleJsonPanelBtn.textContent = 'Inspect JSON Payload';
+        }
+      }
+
+      /**
+       * Wires up event listeners for filters, toggles, MCQ choices, self-check notes, and JSON actions.
+       */
+      function bindEvents() {
+        els.diffButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.difficultyFilter = btn.getAttribute('data-difficulty') || 'All';
+            renderQuestions();
+          });
+        });
+
+        els.typeButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.typeFilter = btn.getAttribute('data-type') || 'All';
+            renderQuestions();
+          });
+        });
+
+        els.resetFiltersBtn.addEventListener('click', () => {
+          state.difficultyFilter = 'All';
+          state.typeFilter = 'All';
+          renderQuestions();
+        });
+
+        els.toggleAllAnswersBtn.addEventListener('click', () => {
+          state.showAllAnswers = !state.showAllAnswers;
+          if (!state.showAllAnswers) {
+            state.revealedIds.clear();
+          }
+          renderQuestions();
+        });
+
+        els.toggleJsonPanelBtn.addEventListener('click', () => toggleJsonPanel());
+        els.closeJsonPanelBtn.addEventListener('click', () => toggleJsonPanel(false));
+        els.copyJsonBtn.addEventListener('click', copyJsonPayload);
+        els.drawerCopyJsonBtn.addEventListener('click', copyJsonPayload);
+
+        // Event delegation for dynamic question cards
+        els.questionsContainer.addEventListener('click', (event) => {
+          const actionEl = event.target.closest('[data-action]');
+          if (!actionEl) return;
+
+          const action = actionEl.getAttribute('data-action');
+          const qNum = Number(actionEl.getAttribute('data-qnum'));
+          if (!Number.isInteger(qNum)) return;
+
+          if (action === 'toggle-single') {
+            if (state.showAllAnswers) {
+              // If global show-all was active, switch to individual control and hide this one
+              state.showAllAnswers = false;
+              state.questions.forEach((item) => {
+                if (item['Question Number'] !== qNum) {
+                  state.revealedIds.add(item['Question Number']);
+                }
+              });
+              state.revealedIds.delete(qNum);
+            } else if (state.revealedIds.has(qNum)) {
+              state.revealedIds.delete(qNum);
+            } else {
+              state.revealedIds.add(qNum);
+            }
+            renderQuestions();
+          } else if (action === 'select-mcq') {
+            const opt = actionEl.getAttribute('data-option');
+            if (opt) {
+              state.selectedMcqOption.set(qNum, opt);
+              renderQuestions();
+            }
+          }
+        });
+
+        // Persist self-check textarea notes in state without disrupting typing cursor
+        els.questionsContainer.addEventListener('input', (event) => {
+          const target = event.target;
+          if (target && target.getAttribute('data-action') === 'self-note') {
+            const qNum = Number(target.getAttribute('data-qnum'));
+            if (Number.isInteger(qNum)) {
+              state.selfCheckNotes.set(qNum, target.value);
+            }
+          }
+        });
+      }
+
+      /**
+       * Parses and validates the embedded JSON script block and initializes the UI.
+       */
+      function init() {
+        try {
+          const rawText = els.jsonScript ? els.jsonScript.textContent.trim() : '[]';
+          const parsed = JSON.parse(rawText);
+
+          if (!Array.isArray(parsed)) {
+            throw new Error('Embedded JSON root must be an array.');
+          }
+
+          state.questions = parsed;
+          els.jsonCodeOutput.textContent = JSON.stringify(parsed, null, 2);
+          bindEvents();
+          renderQuestions();
+        } catch (err) {
+          els.questionsContainer.innerHTML = `
+            <div class="rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900 text-sm">
+              <p class="font-semibold">Failed to load embedded question bank JSON.</p>
+              <p class="mt-1 font-mono text-xs">${escapeHtml(err.message)}</p>
+            </div>
+          `;
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
